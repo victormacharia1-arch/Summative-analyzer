@@ -55,7 +55,8 @@ def count_paragraphs(text):
 def count_sentences(text):
     """Count sentences ending in . ! or ? (empty string returns 0)."""
     parts = re.split(r"[.!?]+", text)
-    return len([part for part in parts if part.strip()])
+    count = len([part for part in parts if part.strip()])
+    return count if count > 0 else 1
 
 
 def read_article(file_path):
